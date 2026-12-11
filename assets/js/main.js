@@ -43,6 +43,8 @@
     menu.setAttribute('inert', '');
     burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a, [data-book]')) setMenu(false); });
+    var overlay = document.querySelector('.mm-overlay');
+    if (overlay) overlay.addEventListener('click', function () { setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
     window.addEventListener('resize', function () { if (window.innerWidth >= 1080) setMenu(false); });
   }
